@@ -36,10 +36,3 @@ python organizer.py --path "C:/path/to/your/folder" --preview
 
 - Python 3.x
 - No external libraries needed
-```
-
-3. Then push it to GitHub:
-```
-git add README.md
-git commit -m "Add README"
-git push
