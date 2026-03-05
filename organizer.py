@@ -1,5 +1,6 @@
 import os
 import shutil
+import argparse
 
 FILE_TYPES = {
     "Images": [".jpg", ".jpeg", ".png", ".gif", ".webp", ".svg"],
@@ -10,7 +11,7 @@ FILE_TYPES = {
     "Archives": [".zip", ".rar", ".tar", ".gz"],
 }
 
-def organize_folder(folder_path):
+def organize_folder(folder_path,  preview=False):
     # Get a list of everything in the folder
     files = os.listdir(folder_path)
     
@@ -34,17 +35,31 @@ def organize_folder(folder_path):
         
         # Build the full path of the destination folder
         destination_path = os.path.join(folder_path, destination_folder)
-        
-        # Create the destination folder if it doesn't exist
-        os.makedirs(destination_path, exist_ok=True)
+
         
         # Move the file
-        shutil.move(file_path, os.path.join(destination_path, file))
-        print(f"Moved: {file} → {destination_folder}/")
+        if preview:
+            print(f"Preview: {file} → {destination_folder}/")
+        else:             
+            # Create the destination folder if it doesn't exist
+            os.makedirs(destination_path, exist_ok=True)
 
-folder = input("Enter the folder path to organize: ")
-organize_folder(folder)
-print("Done! Your folder has been organized.")
+            shutil.move(file_path, os.path.join(destination_path, file))
+            print(f"Moved: {file} → {destination_folder}/")
+
+
+
+parser = argparse.ArgumentParser(description="Organize files in a folder by type")
+parser.add_argument("--path", required=True, help="Path to the folder you want to organize")
+parser.add_argument("--preview", action="store_true", help="Preview changes without moving files")
+args = parser.parse_args()
+
+organize_folder(args.path, preview=args.preview)
+
+if args.preview:
+    print("Preview done! No files were moved.")
+else:
+    print("Done! Your folder has been organized.")
 
 
 
